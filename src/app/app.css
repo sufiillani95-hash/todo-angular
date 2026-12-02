@@ -1,0 +1,96 @@
+body {
+  background-color: #f5eadb;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 30px;
+}
+
+.todo-container {
+  background-color: #4b3025;
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  color: #f5e6d3;
+}
+
+h1 {
+  color: #f5e6d3;
+}
+
+h2 {
+  color: #f5e6d3;
+}
+
+input {
+  background-color: white;
+  padding: 12px;
+  border: 2px solid #c49a6c;
+  border-radius: 8px;
+  width: 60%;
+}
+
+input::placeholder {
+  color: #c49a6c;
+}
+
+button {
+  background-color: white;
+  color: black;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+ul {
+  padding-left: 20px;
+  text-align: left;
+}
+
+li {
+  padding: 8px 0;
+  margin-left: 0;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 25px;
+}
+
+li {
+  background-color: #f5eadb;
+  color: #a87950;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+li span {
+  flex: 1;
+  text-align: left;
+  color: #a87950;
+  overflow-wrap: anywhere;
+}
+
+li input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #c49a6c;
+}
+
+li input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+
+li button {
+  background-color: #c49a6c;
+  color: white;
+  padding: 9px 12px;
+  margin: 0;
+}
