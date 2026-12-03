@@ -1,20 +1,22 @@
 
 import { Injectable, signal, computed } from '@angular/core';
-
-export interface TodoTask {
-  id: number;
-  title: string;
-  completed: boolean;
-}
+import { Todo, TodoFilter } from '../models/todo.model';
+import { TodoAsync } from './todo-async';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TodoService {
+      todoAsync = new TodoAsync();
 
-  tasks = signal<TodoTask[]>([]);
+      async testAsync() {
+  const message = await this.todoAsync.showMessage();
+  console.log(message);
+}
 
-  filter = signal<'All' | 'Active' | 'Completed'>('All');
+  tasks = signal<Todo[]>([]);
+
+  filter = signal<TodoFilter>('All');
 
   filteredTasks = computed(() => {
     const currentFilter = this.filter();
@@ -31,6 +33,8 @@ export class TodoService {
   });
 
   constructor() {
+    this.testAsync();
+    
     const savedTasks = localStorage.getItem('tasks');
 
     if (savedTasks) {
@@ -43,10 +47,11 @@ export class TodoService {
   }
 
   addTask(title: string) {
-    const newTask: TodoTask = {
+    const newTask: Todo = {
       id: Date.now(),
       title: title,
-      completed: false
+      completed: false,
+      createdAt: new Date()
     };
 
     this.tasks.update(tasks => [...tasks, newTask]);
@@ -83,7 +88,7 @@ export class TodoService {
     this.saveTasks();
   }
 
-  setFilter(filter: 'All' | 'Active' | 'Completed') {
+  setFilter(filter: TodoFilter) {
     this.filter.set(filter);
   }
 }

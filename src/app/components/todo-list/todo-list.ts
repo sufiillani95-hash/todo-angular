@@ -1,7 +1,8 @@
 
 import { Component, inject, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TodoService, TodoTask } from '../../services/todo';
+import { TodoService } from '../../services/todo';
+import { Todo } from '../../models/todo.model';
 
 @Component({
   selector: 'app-todo-list',
@@ -11,7 +12,7 @@ import { TodoService, TodoTask } from '../../services/todo';
 })
 export class TodoListComponent {
 
-  @Input() tasks: TodoTask[] = [];
+  @Input() tasks: Todo[] = [];
 
   todoService = inject(TodoService);
 
