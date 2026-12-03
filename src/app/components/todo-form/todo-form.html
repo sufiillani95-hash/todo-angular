@@ -1,0 +1,11 @@
+
+<div class="todo-form">
+  <input
+    type="text"
+    placeholder="Enter your task"
+    [(ngModel)]="taskTitle"
+    (keyup.enter)="addTask()"
+  >
+
+  <button (click)="addTask()">Add Task</button>
+</div>

@@ -1,44 +1,23 @@
+
 <div class="todo-container">
+
   <h1>My To-Do List</h1>
   <p>Welcome to my task manager!</p>
 
   <h2>My Tasks</h2>
 
-  <input
-    type="text"
-    placeholder="Enter your task"
-    [(ngModel)]="newTask"
-    (keyup.enter)="addTask()"
-  >
+  <app-todo-form
+    (taskAdded)="addTask($event)"
+  ></app-todo-form>
 
-  <button (click)="addTask()">Add Task</button>
+  <div class="filter-buttons">
+    <button (click)="setFilter('All')">All</button>
+    <button (click)="setFilter('Active')">Active</button>
+    <button (click)="setFilter('Completed')">Completed</button>
+  </div>
 
-  <ul>
-    @for (task of tasks; track $index) {
-      <li>
-        <input
-          type="checkbox"
-          [checked]="completedTasks.includes($index)"
-          (change)="toggleComplete($index)"
-        >
+  <app-todo-list
+  [tasks]="todoService.filteredTasks()"
+></app-todo-list>
 
-        @if (editingIndex === $index) {
-          <input
-            type="text"
-            [(ngModel)]="editText"
-          >
-          <button (click)="saveEdit($index)">Save</button>
-        } @else {
-          <span
-            [style.text-decoration]="completedTasks.includes($index) ? 'line-through' : 'none'"
-          >
-            {{ task }}
-          </span>
-          <button (click)="editTask($index)">Edit</button>
-        }
-
-        <button (click)="deleteTask($index)">Delete</button>
-      </li>
-    }
-  </ul>
 </div>

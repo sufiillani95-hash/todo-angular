@@ -1,0 +1,33 @@
+
+<ul>
+  @for (task of tasks; track task.id) {
+    <li>
+      <input
+        type="checkbox"
+        [checked]="task.completed"
+        (change)="toggleComplete(task.id)"
+      >
+
+      @if (editingId === task.id) {
+        <input
+          type="text"
+          [(ngModel)]="editTitle"
+        >
+
+        <button (click)="saveEdit(task.id)">Save</button>
+      } @else {
+        <span
+          [style.text-decoration]="task.completed ? 'line-through' : 'none'"
+        >
+          {{ task.title }}
+        </span>
+
+        <button (click)="editTask(task.id, task.title)">Edit</button>
+      }
+
+      <button (click)="deleteTask(task.id)">Delete</button>
+    </li>
+  } @empty {
+    <p>No tasks available.</p>
+  }
+</ul>
